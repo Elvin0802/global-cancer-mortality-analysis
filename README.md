@@ -1,62 +1,69 @@
 # Global Cancer Mortality Analysis
 
-A Power BI data analytics project exploring differences in age-standardized cancer mortality rates across countries, between males and females, and over time.
+**Power BI ilə qlobal xərçəngdən ölüm göstəricilərinin müqayisəli təhlili**
 
-## Project Overview
+## Layihə haqqında
 
-This project analyzes cancer mortality trends using data from Our World in Data, based on the WHO Mortality Database.
+Bu layihənin məqsədi müxtəlif ölkələrdə xərçəngdən ölüm göstəricilərini cinslər və illər üzrə müqayisə etmək, zaman ərzində baş verən dəyişiklikləri araşdırmaq və ölkələr arasındakı fərqləri vizuallaşdırmaqdır.
 
-The analysis focuses on:
-- Cancer mortality trends by sex over time.
-- Country-level comparisons of male and female mortality rates.
-- Differences in mortality rates between males and females.
+Analiz Our World in Data platformasında yayımlanan və WHO Mortality Database əsasında hazırlanmış məlumatlardan istifadə edilməklə həyata keçirilib.
 
-## Dashboard Preview
+## Dashboard
 
 ![Global Overview](dashboard.png)
 
-## Dataset
+Dashboard interaktiv il seçimi və üç əsas vizualdan ibarətdir:
 
-- Records: 4,943
-- Entities: 117
-- Period: 1950–2024
-- Indicators: Male and female cancer mortality rates.
-- Unit: Deaths per 100,000 population.
-- Metric: Age-standardized mortality rate.
+1. **Cancer Mortality Rate by Sex Over Time** — illər üzrə kişi və qadınlarda ölüm göstəricilərinin dəyişməsi.
+2. **Top 10 Countries by Male Cancer Mortality** — kişi ölüm göstəricisinə görə ilk 10 ölkənin müqayisəsi.
+3. **Top 10 Countries by Male-Female Mortality Gap** — kişi və qadın göstəriciləri arasındakı fərqə görə ölkələrin müqayisəsi.
 
-## Methodology
+## Dataset haqqında
 
-The analysis uses average mortality rates for country-level comparisons.
+| Göstərici | Məlumat |
+|---|---|
+| Müşahidələrin sayı | 4,943 |
+| Ölkə və ərazilərin sayı | 117 |
+| Əhatə olunan dövr | 1950–2024 |
+| Əsas göstəricilər | Men, Women |
+| Ölçü vahidi | 100,000 nəfərə düşən ölüm göstəricisi |
 
-The gender gap is calculated as:
+İstifadə olunan göstərici yaş strukturundakı fərqlərin təsirini azaltmaq üçün yaşa görə standartlaşdırılmış ölüm dərəcəsidir.
+
+## Metodologiya
+
+Analiz zamanı aşağıdakı işlər görülüb:
+
+- Məlumatların Excel və Power Query vasitəsilə təmizlənməsi.
+- Sütunların məlumat tiplərinin düzgün müəyyənləşdirilməsi.
+- Boş dəyərlərin və təkrarlanan Entity-Year qeydlərinin yoxlanılması.
+- Kişi və qadın göstəricilərinin müqayisəsi.
+- Power BI vasitəsilə interaktiv vizualların hazırlanması.
+
+Kişi və qadın göstəriciləri arasındakı fərq aşağıdakı düsturla hesablanıb:
 
 `Sex_Gap = Men - Women`
 
-Positive values indicate higher male mortality rates, while negative values indicate higher female mortality rates.
+- Müsbət nəticə: kişi ölüm göstəricisi daha yüksəkdir.
+- Mənfi nəticə: qadın ölüm göstəricisi daha yüksəkdir.
+- Sıfır: hər iki göstərici bərabərdir.
 
-## Tools & Technologies
+## İstifadə olunan texnologiyalar
 
 - Microsoft Power BI
 - Microsoft Excel
 - Power Query (M)
 - DAX
-- Data Cleaning and Exploratory Data Analysis
 
-## Data Source
+## Məlumat mənbəyi
 
-Our World in Data — Death rate from cancer by sex.
+[Our World in Data — Death rate from cancer by sex](https://ourworldindata.org/grapher/death-rate-from-cancer-by-sex)
 
-https://ourworldindata.org/grapher/death-rate-from-cancer-by-sex
+Orijinal məlumat mənbəyi: WHO Mortality Database.
 
-Original source: WHO Mortality Database.
+## Məhdudiyyətlər
 
-## Limitations
-
-- Data coverage varies across countries and years.
-- 2024 includes only 17 entities and does not represent complete global coverage.
-- Country averages are equally weighted, not population-weighted global estimates.
-- The analysis identifies statistical patterns and does not establish causal relationships.
-
-## Project Status
-
-Completed — Global Overview dashboard.
+- Məlumatların əhatə dairəsi ölkələr və illər üzrə dəyişir.
+- 2024-cü ildə yalnız 17 entity üzrə məlumat mövcuddur. Buna görə həmin il tam qlobal müqayisə kimi qəbul edilməməlidir.
+- Ölkələr üzrə müqayisələrdə bərabər çəkili ortalamalardan istifadə olunur. Bu nəticələr əhali sayına görə çəkiləndirilmiş qlobal göstəricilər deyil.
+- Yaşa görə standartlaşdırma ölk
